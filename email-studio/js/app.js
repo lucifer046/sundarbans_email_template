@@ -96,10 +96,34 @@ class EmailStudioApp {
     this.setText('stat-latest', latest?.date_formatted ? latest.date_formatted.replace(/ \d{4}$/, '') : '-');
   }
 
+  getLatestMainPerEvent(list, count = 3) {
+    const isFollowUp = /(?:-reminder|-live(?:-now)?|-30-min-reminder|-morning-reminder|-thank-you|-reading-update|-results)\.html$/i;
+    const seenEvents = new Set();
+    const picks = [];
+
+    for (const t of list) {
+      const cat = (t.category || '').toLowerCase();
+      const raw = (t.raw_path || '').toLowerCase();
+      if (cat === 'design-library' || cat === 'signatures') continue;
+      if (isFollowUp.test(raw)) continue;
+      if (cat === 'invitations' && /out-of-syllabus/i.test(raw)) continue;
+
+      const fileStem = raw.split('/').pop().replace(/\.html$/i, '').replace(/_/g, '-');
+      const eventKey = fileStem.replace(/(?:-reminder|-live(?:-now)?|-30-min-reminder|-morning-reminder|-thank-you|-reading-update|-results)$/i, '');
+      if (seenEvents.has(eventKey)) continue;
+
+      seenEvents.add(eventKey);
+      picks.push(t);
+      if (picks.length >= count) break;
+    }
+    return picks;
+  }
+
   renderHeroStack() {
     const stack = document.getElementById('hero-stack');
     if (!stack) return;
-    const picks = this.search.filterAndSort().filter(t => t.category !== 'design-library').slice(0, 3).reverse();
+    const sorted = [...this.templates].sort((a, b) => (b.date || '').localeCompare(a.date || '') || (b.timestamp || 0) - (a.timestamp || 0));
+    const picks = this.getLatestMainPerEvent(sorted, 3).reverse();
     stack.innerHTML = picks.map(t => `
       <div class="stack-card" data-id="${this.esc(t.id)}">
         ${this.thumbMarkup(t, { badge: false })}

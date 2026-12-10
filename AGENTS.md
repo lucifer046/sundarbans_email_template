@@ -110,11 +110,17 @@ Every email MUST map its design to these 9 semantic color roles:
 
 ---
 
-## 5. Responsive Media Query Framework (`@media screen and (max-width: 560px)`)
+## 5. Responsive Media Query & Theme Lock Framework
 
-Every generated HTML email MUST contain the following responsive CSS stylesheet in `<head><style type="text/css">` to guarantee mobile layout support across iOS Mail, Gmail, Outlook Mobile, and Android clients:
+Every generated HTML email MUST contain the following `<meta>` tags and responsive CSS stylesheet in `<head>` to guarantee mobile layout support and prevent unwanted dark mode / extension inversions across iOS Mail, Gmail, Outlook Mobile, Android clients, and browser extensions (such as Dark Reader):
 
 ```html
+<!-- Dark Mode & Extension Theme Locks (Mandatory in <head>) -->
+<meta name="color-scheme" content="only light" />
+<meta name="supported-color-schemes" content="light only" />
+<meta name="darkreader-lock" content="true" />
+<meta name="referrer" content="no-referrer" />
+
 <style type="text/css">
     :root { color-scheme: only light !important; }
 
@@ -168,20 +174,25 @@ Every generated HTML email MUST contain the following responsive CSS stylesheet 
         .mob-pad-top { padding: 24px 20px 16px !important; }
         .letterhead-td { display: block !important; width: 100% !important; text-align: center !important; }
         .letterhead-name { padding-left: 0 !important; padding-top: 10px !important; }
-        .letterhead-name div { font-size: 13px !important; letter-spacing: 1.5px !important; }
-        .letterhead-name div + div { font-size: 8px !important; letter-spacing: 1px !important; }
+        .letterhead-name div { font-size: 15px !important; letter-spacing: 1.5px !important; }
+        .letterhead-name div + div { font-size: 10px !important; letter-spacing: 1px !important; }
         .letterhead-date { display: block !important; width: 100% !important; text-align: center !important; padding-top: 8px !important; padding-bottom: 0 !important; }
-        .hero-h1 { font-size: 26px !important; }
-        .hero-h1 span { font-size: 26px !important; }
-        .hero-tagline { font-size: 15px !important; }
-        .hero-p { font-size: 13px !important; max-width: 100% !important; }
+        .kicker-txt { font-size: 12px !important; letter-spacing: 1.5px !important; }
+        .hero-h1 { font-size: 34px !important; line-height: 1.15 !important; }
+        .hero-h1 span { font-size: 34px !important; }
+        .speaker-title { font-size: 24px !important; line-height: 1.25 !important; }
+        .speaker-sub { font-size: 14px !important; line-height: 1.5 !important; }
+        .hero-tagline { font-size: 18px !important; }
+        .hero-p { font-size: 16.5px !important; max-width: 100% !important; }
+        .body-text, .mob-content-p { font-size: 16.5px !important; line-height: 1.7 !important; }
+        .meta-strip { font-size: 15px !important; line-height: 1.5 !important; }
+        .note-txt { font-size: 13.5px !important; line-height: 1.5 !important; }
         .list-td { padding: 12px 14px !important; }
-        .list-txt { font-size: 13px !important; }
+        .list-txt { font-size: 16px !important; }
         .num-td { width: auto !important; min-width: 28px !important; }
-        .seal-text { font-size: 13px !important; }
-        .seal-year { font-size: 9px !important; }
-        .footer-pad { padding: 28px 20px 24px !important; }
-        .mob-content-p { font-size: 14px !important; }
+        .seal-text { font-size: 15px !important; }
+        .seal-year { font-size: 11px !important; }
+        .footer-pad { padding: 28px 20px 26px !important; }
         .mob-inner-pad { padding: 16px !important; }
         .mob-mt { margin-top: 24px !important; }
         .mob-social { padding: 0 5px !important; }
@@ -191,8 +202,8 @@ Every generated HTML email MUST contain the following responsive CSS stylesheet 
         .spacer-td { display: none !important; width: 0 !important; height: 0 !important; padding: 0 !important; margin: 0 !important; overflow: hidden !important; }
         .mob-center { text-align: center !important; }
         .mob-block { display: block !important; width: 100% !important; box-sizing: border-box !important; }
-        .social-table { margin: 12px auto 8px !important; float: none !important; }
-        .social-table td { padding: 0 8px !important; }
+        .social-table { margin: 14px auto 10px !important; float: none !important; }
+        .social-table td { padding: 0 10px !important; }
         .mob-poster-pad { padding: 18px 20px 0 !important; }
         .poster-img { width: 100% !important; max-width: 100% !important; height: auto !important; display: block !important; margin: 0 auto !important; }
         .highlight-card-td { padding: 18px 16px 14px !important; }
@@ -203,8 +214,8 @@ Every generated HTML email MUST contain the following responsive CSS stylesheet 
             display: block !important;
             width: 100% !important;
             box-sizing: border-box !important;
-            padding: 16px 14px !important;
-            font-size: 13.5px !important;
+            padding: 18px 16px !important;
+            font-size: 16px !important;
             letter-spacing: 0.5px !important;
             line-height: 1.3 !important;
             text-align: center !important;
@@ -245,11 +256,11 @@ Every generated HTML email MUST contain the following responsive CSS stylesheet 
                             </table>
                         </td>
                         <td style="padding-left:14px;" valign="middle" class="letterhead-td letterhead-name">
-                            <div style="font-family:'Playfair Display',Georgia,serif !important;font-weight:700;font-size:16px;color:#F4F4F5;line-height:1;letter-spacing:2px;text-transform:uppercase;margin:0;">Sundarbans House</div>
-                            <div style="font-family:'Inter',-apple-system,sans-serif !important;font-size:9px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#F3AE45;line-height:1;margin-top:4px;">IIT Madras BS Degree</div>
+                            <div style="font-family:'Playfair Display',Georgia,serif !important;font-weight:700;font-size:17px;color:#F4F4F5;line-height:1;letter-spacing:2px;text-transform:uppercase;margin:0;">Sundarbans House</div>
+                            <div style="font-family:'Inter',-apple-system,sans-serif !important;font-size:10.5px;font-weight:600;letter-spacing:1.5px;text-transform:uppercase;color:#F3AE45;line-height:1;margin-top:4px;">IIT Madras BS Degree</div>
                         </td>
                         <td align="right" valign="middle" class="letterhead-td letterhead-date" style="text-align:right;">
-                            <div style="font-family:'Inter',-apple-system,sans-serif !important;font-size:10px;color:#A1A1AA;letter-spacing:0.5px;line-height:1.5;font-weight:500;">Term &middot; 2026&ndash;27</div>
+                            <div style="font-family:'Inter',-apple-system,sans-serif !important;font-size:11.5px;color:#A1A1AA;letter-spacing:0.5px;line-height:1.5;font-weight:500;">Term &middot; 2026&ndash;27</div>
                         </td>
                     </tr>
                 </table>
@@ -318,43 +329,43 @@ Every email MUST conclude with this responsive 2-column signature layout default
 ```html
 <!-- ══ FOOTER (SUNDARBANS HOUSE DEFAULT SIGNATURE) ══ -->
 <tr>
-    <td class="footer-pad" style="padding:16px 36px 24px;border-top:1px solid #E2E8F0;">
+    <td class="footer-pad" style="padding:18px 36px 26px;border-top:1px solid #E2E8F0;">
         <table border="0" cellpadding="0" cellspacing="0" width="100%">
             <tr>
                 <td class="mob-block mob-center" width="50%" valign="middle" style="padding-bottom:12px; text-align:left;">
-                    <p style="margin:0 0 2px;font-family:'Playfair Display',Georgia,serif !important;font-size:12px;color:#8a7e75;font-style:italic;line-height:1.5;">Warm Regards,</p>
-                    <p style="margin:0 0 4px;font-family:'Playfair Display',Georgia,serif !important;font-size:16px;font-weight:700;color:#2c2c2c;line-height:1.3;">Divya Prakash</p>
-                    <p style="margin:0 0 2px;font-family:'Inter','Segoe UI',sans-serif !important;font-size:9px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#F3AE45;line-height:1.4;">Secretary &middot; Sundarbans House</p>
-                    <p style="margin:0 0 4px;font-family:'Inter','Segoe UI',sans-serif !important;font-size:10px;font-weight:500;color:#8a7e75;line-height:1.4;">IIT Madras BS Degree</p>
-                    <p style="margin:0;font-family:'Inter','Segoe UI',sans-serif !important;font-size:9px;font-weight:600;letter-spacing:1px;color:#F3AE45;text-transform:uppercase;">Learn &middot; Grow &middot; Lead</p>
+                    <p style="margin:0 0 2px;font-family:'Playfair Display',Georgia,serif !important;font-size:14px;color:#8a7e75;font-style:italic;line-height:1.5;">Warm Regards,</p>
+                    <p style="margin:0 0 4px;font-family:'Playfair Display',Georgia,serif !important;font-size:19px;font-weight:700;color:#2c2c2c;line-height:1.3;">Divya Prakash</p>
+                    <p style="margin:0 0 2px;font-family:'Inter','Segoe UI',sans-serif !important;font-size:11.5px;font-weight:700;letter-spacing:1px;text-transform:uppercase;color:#F3AE45;line-height:1.4;">Secretary &middot; Sundarbans House</p>
+                    <p style="margin:0 0 4px;font-family:'Inter','Segoe UI',sans-serif !important;font-size:12px;font-weight:500;color:#8a7e75;line-height:1.4;">IIT Madras BS Degree</p>
+                    <p style="margin:0;font-family:'Inter','Segoe UI',sans-serif !important;font-size:11px;font-weight:600;letter-spacing:1px;color:#F3AE45;text-transform:uppercase;">Learn &middot; Grow &middot; Lead</p>
                 </td>
                 <td class="mob-block mob-center" width="50%" valign="middle" align="right" style="text-align:right;">
-                    <table border="0" cellpadding="0" cellspacing="0" class="social-table" style="margin:0 0 8px auto;" align="right">
+                    <table border="0" cellpadding="0" cellspacing="0" class="social-table" style="margin:0 0 10px auto;" align="right">
                         <tr>
-                            <td style="padding:0 0 0 10px;">
+                            <td style="padding:0 0 0 12px;">
                                 <a href="https://www.instagram.com/sundarbansiitm" target="_blank" style="text-decoration:none;">
-                                    <img src="https://img.icons8.com/ios-filled/50/F3AE45/instagram-new.png" alt="Instagram" width="16" height="16" style="display:block;border:0;" />
+                                    <img src="https://img.icons8.com/ios-filled/50/F3AE45/instagram-new.png" alt="Instagram" width="18" height="18" style="display:block;border:0;" />
                                 </a>
                             </td>
-                            <td style="padding:0 0 0 10px;">
+                            <td style="padding:0 0 0 12px;">
                                 <a href="https://www.linkedin.com/company/sundarbans-iitm" target="_blank" style="text-decoration:none;">
-                                    <img src="https://img.icons8.com/ios-filled/50/F3AE45/linkedin.png" alt="LinkedIn" width="16" height="16" style="display:block;border:0;" />
+                                    <img src="https://img.icons8.com/ios-filled/50/F3AE45/linkedin.png" alt="LinkedIn" width="18" height="18" style="display:block;border:0;" />
                                 </a>
                             </td>
-                            <td style="padding:0 0 0 10px;">
+                            <td style="padding:0 0 0 12px;">
                                 <a href="https://sundarbans.iitmbs.org/#/" target="_blank" style="text-decoration:none;">
-                                    <img src="https://img.icons8.com/ios-filled/50/F3AE45/domain.png" alt="Website" width="16" height="16" style="display:block;border:0;" />
+                                    <img src="https://img.icons8.com/ios-filled/50/F3AE45/domain.png" alt="Website" width="18" height="18" style="display:block;border:0;" />
                                 </a>
                             </td>
-                            <td style="padding:0 0 0 10px;">
+                            <td style="padding:0 0 0 12px;">
                                 <a href="https://whatsapp.com/channel/0029Vb83wumAzNc2qMQOQX0b" target="_blank" style="text-decoration:none;">
-                                    <img src="https://img.icons8.com/ios-filled/50/F3AE45/whatsapp.png" alt="WhatsApp" width="16" height="16" style="display:block;border:0;" />
+                                    <img src="https://img.icons8.com/ios-filled/50/F3AE45/whatsapp.png" alt="WhatsApp" width="18" height="18" style="display:block;border:0;" />
                                 </a>
                             </td>
                         </tr>
                     </table>
                     <div style="clear:both;"></div>
-                    <p style="margin:6px 0 0;font-family:'Inter','Segoe UI',sans-serif !important;font-size:10px;font-weight:500;color:#8a7e75;line-height:1.6;">
+                    <p style="margin:6px 0 0;font-family:'Inter','Segoe UI',sans-serif !important;font-size:12px;font-weight:500;color:#8a7e75;line-height:1.6;">
                         &copy; 2026 Sundarbans House
                     </p>
                 </td>
@@ -406,6 +417,32 @@ Add these in `<head>` with `display=swap` for robust cross-client loading:
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Inter:wght@400;500;600;700&display=swap" rel="stylesheet">
 ```
+
+### Default Typography Scale (Mobile-Enhanced Standard)
+
+> [!IMPORTANT]
+> **Mobile Readability Rule (+20% Scale)**: Over 70% of students and members read house communications on mobile devices (screens 360px–430px wide). Compact desktop scales (13px–14px body text) become illegible and strain reading on mobile. All templates MUST use the following **mobile-enhanced default scale**:
+
+| UI Component | Desktop Inline Size | Mobile CSS (`@media <= 560px`) | Font Family & Weight | Line Height |
+|---|---|---|---|---|
+| **Main Hero Display / Title** (`.hero-h1`, `h1`) | `36px`–`38px` | `32px`–`34px` | `'Playfair Display'` / `'DM Serif'`, 700–800 | `1.15`–`1.2` |
+| **Speaker / Sub-Hero Heading** (`.speaker-title`, `h2`) | `24px`–`26px` | `22px`–`24px` | `'Playfair Display'` / `'DM Serif'`, 700 | `1.25` |
+| **Speaker Subtitle / Designation** (`.speaker-sub`) | `14.5px`–`15px` | `14px` | `'Inter'`, 500–600 | `1.5` |
+| **Kicker / Overline Tag** (`.kicker-txt`) | `12px`–`13px` | `12px` | `'Inter'`, 700 (Uppercase, `letter-spacing:1.5px`) | `1.4` |
+| **Body Paragraphs** (`.body-text`, `p`) | `16.5px`–`17.5px` | `16px`–`16.5px` | `'Inter'`, 400 | `1.7`–`1.75` |
+| **Single-Line Metadata Strip** (`.meta-strip`) | `15px`–`16px` | `14.5px`–`15px` | `'Inter'`, 600–700 | `1.5` |
+| **Bento / Highlight Card Value** | `15px`–`16px` | `15px` | `'Playfair'` / `'Inter'`, 700 | `1.3` |
+| **Bento / Highlight Card Label** | `11px`–`12px` | `11px` | `'Inter'`, 700 (Uppercase, `letter-spacing:1px`) | `1.4` |
+| **CTA Action Button** (`.cta-btn`) | `15px`–`16px` | `16px` (Full-width tap target) | `'Inter'`, 700 (Uppercase, `letter-spacing:1px`) | `1.3` |
+| **Microcopy / Helper / Link Note** (`.note-txt`) | `13px`–`14px` | `13px`–`13.5px` | `'Inter'`, 400–500 | `1.5`–`1.6` |
+| **Footer Salutation ("Warm Regards,")** | `14px` | `14px` | `Georgia` / `'Playfair'`, Italic | `1.5` |
+| **Footer Signer Name ("Divya Prakash")** | `19px` | `19px` | `Georgia` / `'Playfair'`, 700 | `1.3` |
+| **Footer Title / Secretary Designation** | `11.5px` | `11.5px` | `'Inter'`, 700 (Uppercase, `letter-spacing:1px`) | `1.4` |
+| **Footer Degree & Motto** | `11px`–`12px` | `11px`–`12px` | `'Inter'`, 500–600 | `1.4` |
+| **Footer Copyright Notice** | `12px` | `12px` | `'Inter'`, 500 | `1.6` |
+
+- **Paragraph Spacing**: Use `margin: 0 0 16px;` (never stacked `<br><br>` tags).
+- **Body Text Color Contrast**: Minimum contrast ratio of 4.5:1 against the canvas background (`#2C2C2C` or `#3F3F46` on light/parchment surfaces; `#F4F4F5` on dark surfaces).
 
 ---
 
@@ -543,10 +580,10 @@ body { height: 100% !important; margin: 0 !important; padding: 0 !important; wid
    - *Fix:* Use a nested `<table>` with `align="center"` on the table tag, `align="center" valign="middle"` on the inner `<td>`, and `margin:0 auto` on the `<img>` tag.
 3. **Emoji Icons Misrendering**:
    - *Fix:* Replace OS emojis with crisp Icons8 PNG images (`16x16px` or `20x20px`) or subtle geometric bullet points.
-4. **Dark Mode Inversion Inconsistencies**:
-   - *Fix:* Explicitly declare inline `background-color` and `color` on every container/cell, set `<meta name="color-scheme" content="only light">` and `<meta name="supported-color-schemes" content="light only">`, and add `class="darkreader-ignore outer-bg-lock light-bg-lock"` and `data-ogsc="" data-ogsc-font="" data-ogsb="#..."` across tags.
-5. **Small Touch Targets on Mobile**:
-   - *Fix:* Enforce minimum button dimensions with the `.btn-table`, `.btn-td`, and `.cta-btn` pattern (`padding:14px 28px !important; display:block !important; width:100% !important;` on mobile).
+4. **Dark Mode & Browser Extension Inversions**:
+   - *Fix:* Explicitly declare inline `background-color` and `color` on every container/cell, set `<meta name="darkreader-lock" content="true">`, `<meta name="color-scheme" content="only light">`, and `<meta name="supported-color-schemes" content="light only">` in `<head>`, and add `class="darkreader-ignore outer-bg-lock light-bg-lock"` and `data-ogsc="" data-ogsc-font="" data-ogsb="#..."` across tags.
+5. **Small Touch Targets & Unreadable Typography on Mobile**:
+   - *Fix:* Enforce the default mobile typography scale (Section 8) and button dimensions with the `.btn-table`, `.btn-td`, and `.cta-btn` pattern (`padding:16px 42px; font-size:15.5px` desktop; `padding:18px 16px !important; font-size:16px !important; width:100% !important;` on mobile).
 
 ---
 
